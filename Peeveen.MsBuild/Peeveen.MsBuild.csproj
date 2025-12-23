@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <!-- This will force moaning about undocumented public items -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+		<AssemblyTitle>Peeveen's Custom MSBuild Tasks</AssemblyTitle>
+		<Company>Yellow Door Software Ltd.</Company>
+		<Copyright>Copyright © $([System.DateTime]::Today.Year) $(Company) All rights reserved</Copyright>
+		<DevelopmentDependency>true</DevelopmentDependency>
+  </PropertyGroup>
+
+  <!-- References -->
+
+  <ItemGroup>
+    <PackageReference Include="Peeveen.CodeAnalysis" Version="*">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Build.Utilities.Core" PrivateAssets="All" Version="17.5.0" />
+		<PackageReference Include="Microsoft.Build.Framework" PrivateAssets="All" Version="17.5.0" />
+
+		<Content Include="build\*" PackagePath="build\" />
+		<None Include="../README.md" Pack="true" PackagePath="\"/>
+  </ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Include="*Resources/*"  />
+  </ItemGroup>
+
+  <!-- NuGet package settings -->
+  <PropertyGroup>
+    <PackageIcon>packageIcon.png</PackageIcon>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+    <Description>Custom MSBuild tasks for Peeveen's builds.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include=".nuget/packageIcon.png" Pack="true" PackagePath="\"/>
+  </ItemGroup>
+</Project>

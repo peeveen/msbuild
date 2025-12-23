@@ -1,0 +1,33 @@
+<Project TreatAsLocalProperty="TaskFolder;TaskAssembly">
+  <PropertyGroup>
+    <TaskFolder>netstandard2.0</TaskFolder>
+    <TaskAssembly>$(MSBuildThisFileDirectory)../lib/netstandard2.0/Peeveen.MsBuild.dll</TaskAssembly>
+  </PropertyGroup>
+
+  <UsingTask TaskName="Peeveen.MsBuild.AssemblyTodoCheckerTask" AssemblyFile="$(TaskAssembly)" />
+  <UsingTask TaskName="Peeveen.MsBuild.NuGetPackageTodoCheckerTask" AssemblyFile="$(TaskAssembly)" />
+  <UsingTask TaskName="Peeveen.MsBuild.OpenApiSpecificationCopyTask" AssemblyFile="$(TaskAssembly)" />
+  <UsingTask TaskName="Peeveen.MsBuild.CodingConfigSetupTask" AssemblyFile="$(TaskAssembly)" />
+  <UsingTask TaskName="Peeveen.MsBuild.TreatWarningsAsErrorsCheckerTask" AssemblyFile="$(TaskAssembly)" />
+
+  <Target Name="CheckAssemblyTodos" BeforeTargets="CoreCompile">
+    <AssemblyTodoCheckerTask AssemblyTitle="$(AssemblyTitle)" Product="$(Product)"/>
+  </Target>
+
+  <Target Name="CheckNuGetTodos" BeforeTargets="Pack">
+    <NuGetPackageTodoCheckerTask Description="$(Description)"/>
+  </Target>
+
+  <Target Name="OpenApiSpecificationCopyTask" BeforeTargets="CoreCompile">
+    <OpenApiSpecificationCopyTask OpenApiSpecificationUri="$(OpenApiSpecificationUri)" OpenApiSpecificationCopyTarget="$(OpenApiSpecificationCopyTarget)"/>
+  </Target>
+
+  <Target Name="CodingConfigSetupTask" BeforeTargets="CoreCompile">
+    <CodingConfigSetupTask SolutionFolder="$(SolutionDir)" ProjectFolder="$(ProjectDir)"/>
+  </Target>
+
+  <Target Name="TreatWarningsAsErrorsCheckerTask" BeforeTargets="CoreCompile">
+    <TreatWarningsAsErrorsCheckerTask TreatWarningsAsErrors="$(TreatWarningsAsErrors)" Configuration="$(Configuration)" NoWarn="$(NoWarn)" WarningsNotAsErrors="$(WarningsNotAsErrors)" SonarScan="$(SonarScan)"/>
+  </Target>
+
+</Project>
